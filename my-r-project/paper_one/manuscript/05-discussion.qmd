@@ -1,0 +1,43 @@
+# Discussion of the results {#sec-disc}
+
+## Direct effect of the independent variables on SCI
+
+@article{yuen2019critical, @article{yuen2019critical, The results showed that it is only organizational resources that have a significant positive influence on SCI, meaning any improvement in the public healthcare resources can improve the effectiveness of the SCI in the healthcare sector. These findings align with many other empirical studies, such as [@alzoubi2020empirical; @yuen2019critical], which highlighted the impact of organizational resources on improving supply chain integration. Also, the study revealed a significant negative influence of professional norms on the effectiveness of the SCI, while the regulative framework and industrial practices were insignificant. This means the practiced professional norms hinder the integration of SC actors, as each professional is restrained from integrating opposing the study by [@junaid2023nexus].
+
+
+## Direct effect of SCI on the availability of AYSRH commodities
+
+From the results in Table 5, SCI significantly influences AYSRH commodities availability by 0.99. This means that any effort to improve the effectiveness of the SCI in the health sector may improve the availability of healthcare commodities by almost 99%. This means the Tanzanian healthcare sector can leverage SCI by improving its effectiveness and putting emphasis on all health supply chain members to improve the availability of AYSRH commodities. The findings are like many reviewed empirical studies, including that of @donkor2024supply and @mesiaislehto2021disparities, meaning that an effective SCI is the backbone of improving healthcare commodities availability in developing countries.
+
+
+## Direct effect of independent variables on AYSRH commodities availability
+
+The results showed an insignificant effect of all four independent variables on improving the availability of AYSRH commodities, different from @tumusiime2025integrating and @khanuja2020supply who found a significant influence of organizational resources for enhancing the availability of medical products. This means, in the studied area, there is a high interdependence of supply chain members and a lack of large healthcare manufacturers who own their own supply chain; hence, SCI is essential. A direct effect on the availability of healthcare commodities is expected in settings with large enterprises that have robust supply chain systems, as stipulated by @liu2016supply.
+
+
+
+## Indirect effect (mediation analysis)
+
+The findings of the study revealed the negative mediation effect of SCI on the relationship between professional norms and the availability of AYSRH commodities. This depicts that the implementation of the present professional norms on SCI does not improve the availability of AYSRH commodities rather worsens it. The findings are in line with those of @birhanu2022mediating who revealed the same and insisted on information sharing rather than professional conducts that hinders the integration of supply chain members. Also, the study revealed a significant positive mediation effect of SCI on the relationship between organizational resources and the availability of AYSRH commodities. This means that an improvement in organizational resources can improve the effectiveness of SCI, which in turn improves the availability of AYSRH commodities. The findings align with those of @kalaria2023intelligent and @ndayishimiye2020availability who insisted that improving healthcare resources and capabilities is key to improving the availability of health commodities through SCI. 
+
+
+## Total effect
+
+The findings revealed a significant positive total effect of regulative framework on the dependent variable, meaning that when his factor and SCI improve, the availability of AYSRH commodities is expected to improve by almost 0.3. As stipulated by [@kalaria2023intelligent; @ndayishimiye2020availability] an improvement of new regulatory frameworks that emphasize SCI and improve the resources and capabilities of public health centres is the key to improving the availability of health commodities in developing countries. Also, the study revealed a significant negative total effect of professional norms on the availability of AYSRH commodities. This means that the current professional norms hinder the effectiveness of SCI, which in turn affects the availability of AYSRH commodities. The findings align with those of @junaid2023nexus who insisted on updating the current professional norms to allow SCI in the health sector.
+
+```{r}
+library(lavaan)
+library(semPlot)
+#| label: fig-sem-model
+#| fig-cap: "The structural equation model showing the relationships between the study variables."
+#| sem-model <- read_png("results/my-r-project/paper_one/manuscript/results/final_structural_model.png")
+
+
+# label: tbl-sem-model
+#| tbl-cap: "Summary of the structural equation model results"
+fit_sem <- read_rds("results/sem_model_fit.rds")
+
+semPaths(fit_sem, whatLabels = "std", layout = "tree2", style = "lisrel",
+         rotation = 2, sizeMan = 5, sizeLat = 8, edge.color = "black", nCharNodes = 0)
+
+```

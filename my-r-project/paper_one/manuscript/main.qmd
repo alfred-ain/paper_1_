@@ -1,0 +1,125 @@
+---
+title: "Unlocking Supply Chain Integration: Key Drivers and Its Impact on Health Commodity Availability in the Public Sector"
+author:
+  - name: Alfred Ain Sallwa
+    affiliations:
+      - ref: cbe
+    orcid: 0000-0003-4789-3101
+    email: alfred.sallwa@cbe.ac.tz
+    attributes:
+        corresponding: true
+  - name: Bahman Rostami-Tabar
+    affiliations:
+      - ref: carbs
+    orcid: 0000-0003-2402-304X
+    email: rostami-tabarb@cardiff.ac.uk 
+  - name: Henry Mollel
+    affiliations:
+      - ref: mzumbe
+    orcid: 0000-0003-2370-4361
+    email: hemollel@mzumbe.ac.tz
+  - name: Leonada Mwagike
+    affiliations:
+      - ref: mzumbe
+    orcid: 0000-0003-0424-1357
+    email: lrmwagike@mzumbe.ac.tz
+affiliations:
+  - id: cbe
+    name: College of Business Education
+    department: Department of Procurement and Supply Chain Management
+    address: 1968 Bibi Titi Mohamed Street
+    city: Dar es Salaam
+    country: United Republic of Tanzania
+    postal-code: 11101
+  - id: carbs
+    name: Cardiff University
+    department: Data Lab for Social Good Reserach Group, Cardiff Business School
+    address: 3 Colum Drive
+    city: Cardiff
+    country: UK
+    postal-code: CF10 3EU
+  - id: mzumbe
+    name: Mzumbe University
+    address: P.O. Box 1 
+    city: Mzumbe 
+    country: Tanzania
+    postal-code: 67101
+
+abstract: |
+  While more efforts and interventions are directed at improving the health of young men and women in many developing countries, this study posits that supply chain integration (SCI) is the backbone of healthcare facilities in ensuring the availability of adolescent and youth sexual and reproductive health (AYSRH) commodities. Building on the recent empirical evidence, the institutional theory and resource-based view theory, the study assessed the drivers that influence the effectiveness of supply chain integration, and the effects of SCI on the availability of AYSRH commodities in Tanzania. 
+  The study focused on the downstream level of the AYSRH service delivery by surveying the public healthcare centers in four regions of Tanzania, analyzing healthcare workers’ perceptions using Structural Equation Modelling (SEM). The study examined regulative frameworks, industrial practice, professional norms, and organizational resources as the key determinants of Supply Chain Integration (SCI).
+  The results indicate that Organizational Resources (OR) are the strongest positive driver of integration. Conversely, Professional Norms (PN) showed a significant negative relationship with integration. Regulative Frameworks and Industrial Practices were not found to be directly significant predictors in this context. Crucially, Supply Chain Integration was found to be a massive driver of AYSRH commodities availability. The study recommends that more emphasis be directed towards improving public healthcare resources and capabilities to enable them to initiate an effective SCI with other supply chain members to improve the availability of AYSRH commodities. There is a need to update the current professional norms and industrial practices to allow SCI in the health sector. 
+ 
+keywords:
+  - AYSRH commodities
+  - availability
+  - supply chain integration
+  - public healthcare sector
+  - Tanzania
+
+format:
+  #html:
+    #number-sections: true
+  #docx:
+    #number-sections: true
+  elsevier-pdf:
+    keep-tex: true
+    include-in-header:
+      text: |
+        \usepackage{todonotes,mathtools,bm,amsmath,mathpazo}
+        \mathtoolsset{showonlyrefs}
+        \setlength{\parindent}{0cm}
+    journal:
+      name: Journal of Service Research
+      formatting: preprint
+      model: 3p
+      cite-style: authoryear
+pdf-engine: pdflatex
+bibliography: bibliography.bib
+execute:
+  echo: false
+  message: false
+  warning: false
+  cache: true
+---
+
+```{r}
+#| label: setup
+#| context: setup
+#| include: false
+library(fpp3)
+library(knitr)
+library(kableExtra)
+library(ggthemes)
+library(patchwork)
+library(scales)
+library(ggdist)
+library(tidyverse)
+library(semPlot)
+# Color blind color palettes
+options(
+  ggplot2.discrete.colour = c("#D55E00", "#0072B2", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#F0E442"),
+  ggplot2.discrete.fill = c("#D55E00", "#0072B2", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#F0E442")
+)
+# Few theme
+ggplot2::theme_set(ggthemes::theme_few())
+```
+
+{{< include "01-introduction.qmd" >}}
+
+{{< include "02-literature.qmd" >}}
+
+{{< include "03-design.qmd" >}}
+
+{{< include "04-results.qmd" >}}
+
+{{< include "05-discussion.qmd" >}}
+
+{{< include "06-conclusion.qmd" >}}
+
+
+# Reproducibility {.unnumbered}
+
+All materials to reproduce this paper are available at (https://github.com/alfred-ain/paper_1_.git). The repository contains the raw data, all R scripts used in the analysis, the results used in the paper, as well as the Quarto files for producing this paper. Full instructions are provided in the repository.
+
+# References {#references .unnumbered}

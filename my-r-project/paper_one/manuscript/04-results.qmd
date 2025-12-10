@@ -1,0 +1,92 @@
+# Results {#sec-results}
+
+By using R packages such R packages such lavaan, tidyverse, semPlot, dplyr, and kableExtra, the following results were obtained. 329 questionnaires were duly completed, yielding a 92.16% response rate. Among these, 144 were female, and 185 were male respondents, accounting for 110 medical officers, 165 pharmacists, and 54 procurement and supplies officials. 
+
+## Measurement model assessment
+
+Since the study involved a structural equation model, an assessment of the model was done before interpreting the relationships between variables. This involved the model’s fitness, validity, and reliability as shown below.
+
+### Model fit
+
+The scores of RMSEA of 0.0745, CFI of 0.8861, and SRMR of 0.0793 indicate a good fit to the data with a high variance. The RMSEA and SRMR are within a good fit rate, while the CFI is within the borderline acceptance rate. This reflects a good fir model and the independent variables reflect the availability of health commodities as a dependent variable. 
+
+### Reliability and validity
+
+The study involved the composite validity test of Omega, the Cronbach’s alpha, and convergent validity using average variance extracted (AVE). The scores below show the reliability and validity scores of all six variables studied. All AVE scores were above the threshold of 0.5, except for SCI indicating that the variables have convergent validity. The composite reliability (Omega) and Cronbach’s alpha were all above the threshold of 0.7, indicating that the variables are reliable.
+
+
+```{r}
+reliability_validity <- readr::read_csv("results/reliability_validity_metrics.csv") |>
+  mutate(across(where(is.numeric), ~ round(., 4)))
+
+kable(reliability_validity, caption = "Summary of reliability and validity tests") |> 
+  kable_styling(full_width = F, position = "center") |> 
+  column_spec(1, bold = T)
+```
+
+
+
+
+### Discriminant Validity (Fornell-Larcker criterion)
+
+Another test performed was the discriminant validity to ensure that concepts are statistically distinct. The Fornell-Larcker discriminant validity ratios were analyzed. All values were above than all its correlation scores with other constructs, indicating that the variables are sufficiently distinct from one another, except for the regulative framework and organizational resource, which are naturally correlated and did not establish discriminant validity.
+
+## Structural equation model
+
+The study measured the relationship between the variables through both, the direct and indirect (mediation and total) paths as seen in Table 4.
+
+### Direct effect (independent variables on SCI)
+
+Table 4 shows the direct effect of the four determinants of SCI on the effectiveness of the SCI in the healthcare sector. Among all, it is the organizational resources and professional norms that are significantly influencing the effectiveness of SCI, however the variable professional norms is negatively influencing SCI (-0.5479), unlike the organizational resources, which is positively influencing SCI by 0.8697. Regulative frameworks and industrial practices were insignificant.
+
+
+### Direct effect of SCI on the availability of AYSRH commodities
+
+Table 4 also shows the direct effect of SCI on the dependent variable (AYSRH commodities availability). The effect is significant and strong as the variable scores a coefficient of 0.9855 and a p-value of 0.01. Meaning that an improvement in SCI will lead to a significant improvement in the availability of AYSRH commodities in the healthcare facilities.
+
+### Direct effect (independent variables on AYSRH commodities availability)
+
+The direct effect of each independent variable towards the availability of AYSRH commodities was measured. All four variables were found to be non significant in influencing the availability of AYSRH commodities by scoring a p-value higher than 0.05, indicating that these variables do not have a direct effect on the availability of AYSRH commodities in the healthcare facilities.
+
+
+### Indirect effect (mediation effect of SCI)
+
+The study also measured the indirect effect of all independent variables on the dependent variable, operating through the mediation of SCI. Findings show that, it is the professional norms and organizational resources that have a significant effect on the availability of AYSRH commodities through the mediation of SCI. However, that effect is negative for professional norms (-0.5400) and positive for organizational resources, as shown by a beta coefficient of (0.8571). The regulative framework and industrial practice were found to be insignificant in influencing the availability of AYSRH commodities through the mediation of SCI.
+
+### Indirect effect (total effect of all paths)
+
+To finalize the analysis, the total effect of all the variable paths towards the dependent variable was measured. The results show that the total effect of regulative framework and professional norms were significant. The total effect of regulative framework was positive (0.3191) while for professional norms was negative (-0.4448), leaving aside that of industrial practice and organizational resources, which were insignificant. 
+```{r}
+#| label: tbl-structural-model-results
+#| tbl-cap: "Summary of the structural model results"
+
+# Candidate locations and filenames to try (relative to this manuscript file)
+candidates <- c(
+  "results/sem_hypothesis_results.csv",
+  "results/structural_equation_model_results.csv",
+  "../results/sem_hypothesis_results.csv",
+  "../results/structural_equation_model_results.csv",
+  "../../results/sem_hypothesis_results.csv",
+  "../../results/structural_equation_model_results.csv"
+)
+
+found <- candidates[vapply(candidates, file.exists, logical(1))][1]
+
+if (is.na(found) || length(found) == 0) {
+  stop(
+    "sem_hypothesis/structural results CSV not found. Paths checked:\n  ",
+    paste(candidates, collapse = "\n  "),
+    "\nPlace the file in one of these locations or update the path in the document."
+  )
+}
+
+sem_model_fit <- readr::read_csv(found) |>
+  mutate(across(where(is.numeric), ~ round(., 4)))
+
+# show which file was read (helpful when knitting)
+message("Reading SEM results from: ", found)
+
+kable(sem_model_fit, caption = "Summary of the structural model results") |> 
+  kable_styling(full_width = F, position = "center") |> 
+  column_spec(1, bold = T)
+```

@@ -1,0 +1,38 @@
+# Design & methods {#sec-design}
+
+## Research philosophy, design, and approach
+
+With the prominence of a direct observation of relationships between the determinants of SCI and the effect of SCI on the availability of AYSRH commodities, this study adopted a positivist philosophy portrayed by a quantitative approach. The study employed an explanatory cross-sectional design to clarify relationships among the study variables, as evidenced by empirical evidence and the institutional theory and resource-based view theory.
+
+## Population, sampling technique, and data collection methods
+
+This study focused on the downstream level of AYSRH service delivery by examining public healthcare centers, gathering the experiences and perceptions of healthcare workers involved in youth sexual and reproductive health service delivery in the United Republic of Tanzania, selecting four regions with a high rate of unmet AYSRH services among youth aged 15-35 years as per the youth country definition [@mwamasangula2024service]. These areas project the failure of adolescents and youths to access SRH services, which is triggered by the low availability of AYSRH commodities [@mathias2024factors].
+
+## Sampling technique and sample size determination
+
+The unit of analysis was the public healthcare centers from the selected regions, involving pharmacists who serve adolescents and youth at healthcare centers, the medical officers in charge of the healthcare center, and the procurement and supplies officers who link the suppliers with the healthcare centers as the unit of inquiry. The study involved 1036 registered public healthcare centers offering AYSRH services in the country, as listed in the Health Facility Register portal. Given this population and considering the limitations of time, financial resources, and data management, this study employed a multi-stage sampling approach to achieve a manageable and representative sample of 119 public healthcare centers. This multi-stage sampling procedure is detailed in Table 2.
+
+Table 2: Summary of the multi-stage sampling procedure
+
+| **Stage** | **Considered reasons** | **Primary sampling units** | **Secondary sampling units** | **Inclusion criteria** | **Number of observations** |
+|------------|------------|------------|------------|------------|------------|
+| Starting point**/**Study’s Population | None | 26 Regions | 1036 healthcare centers | Pharmacists, Medical Officers in Charge, and Procurement and Supplies Officers from healthcare centers in Tanzania Mainland. | 3108 |
+| 1^st^ Stage | Based on the AYSRH unmet needs | 7 regions | 284 healthcare centers | Pharmacists, Medical Officers in Charge, and Procurement and Supplies Officers from healthcare centers from the selected regions. | 852 |
+| 2^nd^ Stage | Time and Financial resources | 4 regions | 151 healthcare centers | Pharmacists, Medical Officers in Charge, and Procurement and Supplies Officers from healthcare centers from the regions with unmet AYSRH needs above 29%. | 453 |
+| 3^rd^ Stage | Inclusion & exclusion criteria | 4 regions | 119 healthcare centers | Pharmacists, Medical Officers in Charge, and Procurement and Supplies Officers from healthcare centers that provide AYSRH services from the selected regions. | 357 |
+
+The study employed primary data that reliably reflects the current phenomena and enables real-time analysis, which supports practical decision-making. The data collection exploited a structured questionnaire and assessed the variables outlined using a five-point Likert scale response format: 1 = strongly disagree, 2 = disagree, 3 = neither agree nor disagree, 4 = agree, and 5 = strongly agree. This study employed a Partial Least Squares Structural Equation Modeling (PLS-SEM) for data analysis, utilizing R programming on the Positron software.
+
+Given the study's objective to predict relationships and maximize the explained variance of dependent constructs, PLS-SEM was deemed appropriate. The study obtained an ethical clearance permit from the National Institute of Medical Research (NIMR) and the research permit from Mzumbe University. During data collection, the respondents’ consent, voluntary participation, and anonymity were ensured.
+
+## Conceptual framework
+
+Based on the reviewed theories and empirical studies, this study developed a conceptual framework, shown in @fig-conceptual, that illustrates the relationships between the determinants of SCI and the availability of AYSRH commodities. The framework posits that the three institutional pressures: the regulative frameworks, industrial practices, and professional norms, along with organizational resources, influence the effectiveness of SCI. In turn, effective SCI is hypothesized to positively impact the availability of AYSRH commodities. This framework provides a structured approach to investigate how both external and internal factors contribute to SCI and its subsequent effect on healthcare service delivery.
+
+```{r}
+#| label: fig-conceptual
+#| fig-cap: "Conceptual framework illustrating the relationships between the determinants of SCI and the availability of AYSRH commodities."
+#| width: "80%"
+
+knitr::include_graphics("../img/conceptual_framework.png")
+```

@@ -1,0 +1,1378 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  authoryear,
+  preprint,
+  3p]{elsarticle}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+\usepackage[]{natbib}
+\bibliographystyle{elsarticle-harv}
+
+
+\usepackage{todonotes,mathtools,bm,amsmath,mathpazo}
+\mathtoolsset{showonlyrefs}
+\setlength{\parindent}{0cm}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\journal{Journal of Service Research}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Unlocking Supply Chain Integration: Key Drivers and Its Impact on Health Commodity Availability in the Public Sector},
+  pdfauthor={Alfred Ain Sallwa; Bahman Rostami-Tabar; Henry Mollel; Leonada Mwagike},
+  pdfkeywords={AYSRH commodities, availability, supply chain
+integration, public healthcare sector, Tanzania},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\setlength{\parindent}{6pt}
+\begin{document}
+
+\begin{frontmatter}
+\title{Unlocking Supply Chain Integration: Key Drivers and Its Impact on
+Health Commodity Availability in the Public Sector}
+\author[1]{Alfred Ain Sallwa%
+\corref{cor1}%
+}
+ \ead{alfred.sallwa@cbe.ac.tz} 
+\author[2]{Bahman Rostami-Tabar%
+%
+}
+ \ead{rostami-tabarb@cardiff.ac.uk} 
+\author[3]{Henry Mollel%
+%
+}
+ \ead{hemollel@mzumbe.ac.tz} 
+\author[3]{Leonada Mwagike%
+%
+}
+ \ead{lrmwagike@mzumbe.ac.tz} 
+
+\affiliation[1]{organization={College of Business Education, Department
+of Procurement and Supply Chain Management},addressline={1968 Bibi Titi
+Mohamed Street},city={Dar es Salaam},country={United Republic of
+Tanzania},countrysep={,},postcode={11101},postcodesep={}}
+\affiliation[2]{organization={Cardiff University, Data Lab for Social
+Good Reserach Group, Cardiff Business School},addressline={3 Colum
+Drive},city={Cardiff},country={UK},countrysep={,},postcode={CF10
+3EU},postcodesep={}}
+\affiliation[3]{organization={Mzumbe University},addressline={P.O. Box
+1},city={Mzumbe},country={Tanzania},countrysep={,},postcode={67101},postcodesep={}}
+
+\cortext[cor1]{Corresponding author}
+
+
+
+
+        
+\begin{abstract}
+While more efforts and interventions are directed at improving the
+health of young men and women in many developing countries, this study
+posits that supply chain integration (SCI) is the backbone of healthcare
+facilities in ensuring the availability of adolescent and youth sexual
+and reproductive health (AYSRH) commodities. Building on the recent
+empirical evidence, the institutional theory and resource-based view
+theory, the study assessed the drivers that influence the effectiveness
+of supply chain integration, and the effects of SCI on the availability
+of AYSRH commodities in Tanzania. The study focused on the downstream
+level of the AYSRH service delivery by surveying the public healthcare
+centers in four regions of Tanzania, analyzing healthcare workers'
+perceptions using Structural Equation Modelling (SEM). The study
+examined regulative frameworks, industrial practice, professional norms,
+and organizational resources as the key determinants of Supply Chain
+Integration (SCI). The results indicate that Organizational Resources
+(OR) are the strongest positive driver of integration. Conversely,
+Professional Norms (PN) showed a significant negative relationship with
+integration. Regulative Frameworks and Industrial Practices were not
+found to be directly significant predictors in this context. Crucially,
+Supply Chain Integration was found to be a massive driver of AYSRH
+commodities availability. The study recommends that more emphasis be
+directed towards improving public healthcare resources and capabilities
+to enable them to initiate an effective SCI with other supply chain
+members to improve the availability of AYSRH commodities. There is a
+need to update the current professional norms and industrial practices
+to allow SCI in the health sector.
+\end{abstract}
+
+
+
+
+
+\begin{keyword}
+    AYSRH commodities \sep availability \sep supply chain
+integration \sep public healthcare sector \sep 
+    Tanzania
+\end{keyword}
+\end{frontmatter}
+    
+
+\section{Introduction}\label{sec-intro}
+
+Supply chain management (SCM) has gained significant emphasis in recent
+years, as firms, industries, and sectors have recognized its potential
+for facilitating the flow of goods across all supply chain members and
+ensuring the availability of commodities and services
+\citep{yuen2019critical}. With the growing number of supply chain
+actors, the evolution of the supply chain has led to the emergence of
+supply chain integration (SCI) \citep{donkor2021supply}. Supply chain
+integration (SCI) is the coordination and alignment of activities within
+facilities and among supply chain partners, including suppliers,
+manufacturers, warehouses, distributors, and retailers
+\citep{birhanu2022mediating}.
+
+Regardless of the specific level of focus, the overarching aim of SCI is
+to foster interconnectedness and interdependence amongst supply chain
+actors, thereby enhancing overall efficiency and effectiveness of the
+supply chain \citep{liu2016supply}. This integration facilitates a
+seamless information-sharing process, collaborative partnerships, and
+technological connectivity across the network \citep{yuen2019critical}.
+Such connectedness culminates in logistical and relational integration,
+enabling optimized value delivery to end users
+\citep{tiwari2024modelling}.
+
+Effective SCI maintains commodity availability and responsiveness
+through streamlined collaboration and resource optimization
+\citep{kalaria2023intelligent}. For instance, in the context of
+healthcare, SCI has demonstrated efficacy in streamlining critical
+operations, including order management, demand forecasting, and the
+efficient transportation of pharmaceuticals and medical supplies
+\citep{donkor2024supply}. Furthermore, implementing SCI as a strategic
+alignment and coordination of supply chain actors leads to improved
+supply chain agility and efficiency, which ensures the availability of
+goods by increasing data sharing, joint decision-making, real-time stock
+level visibility, and synchronization of procurement and distribution
+operations \citep{tiwari2024modelling}.
+
+Focusing on the Adolescent and Youth Sexual and Reproductive Health
+(AYSRH) as one of the vital healthcare services for socio-economic
+development \citep{world2020operationa}, where access to AYSRH services
+relies much on the availability of sexual and reproductive health
+commodities such as HIV test kits, oral and emergency contraceptive
+pills, and condoms to ensure that young people can safeguard their
+health, well-being, and economic potential \citep{hunter2023reaching}.
+Recognizing the importance of AYSRH services, governments worldwide,
+including in developing countries, prioritize AYSRH to reduce maternal
+and child mortality \citep{mwandali2020availability}, prevent sexually
+transmitted infections (STIs) \citep{mtaita2021accessibility}, and
+improve mental health among youth \citep{bylund2020negotiating}. In
+Tanzania, the availability of AYSRH commodities in public healthcare
+centers is 57\%, which is led by the availability of male condoms,
+followed by HIV testing kits, oral contraceptive pills, emergency
+contraceptive pills, antiretroviral therapy, and intrauterine
+contraceptive devices lastly
+\citep{mathias2024factors, mwamasangula2024service}.
+
+Efforts to improve the availability of AYSRH services through SCI have
+been implemented through initiatives such as the adoption of the
+Integrated Logistics System introduced by the Ministry of Health in 2009
+and the electronic Logistics Management Information System (e-LMIS) and
+Enterprise Resource Planning (ERP) system introduced in 2014
+\citep{vianney2024implementation}. These systems aim to integrate the
+supply chain for health commodities, including AYSRH products, to reduce
+inefficiencies, improve procurement and supply coordination, and ensure
+the timely availability of essential healthcare commodities for youth
+\citep{mtaita2021accessibility}. SCI is pertinent to AYSRH services,
+where consistent availability of supplies and responsive service
+delivery are paramount \citep{hunter2023reaching}.
+
+Despite the adoption of SCI in the Tanzanian healthcare sector in 2009,
+the availability of AYSRH commodities is still upsetting health
+facilities in AYSRH service provision \citep{mathias2024factors}.
+Barriers such as inadequate medical supplies, frequent stockouts, and
+inconsistency of supplies continue to hinder healthcare centers in
+providing AYSRH services to youth
+\citep{mtaita2021accessibility, mantel2021understanding}. Current
+demographic statistics indicate that the availability of AYSRH
+commodities at the public healthcare center is 57\% as of the financial
+years 2022/23 and 2023/24 consecutively \citep{mwamasangula2024service}.
+This limited availability of AYSRH commodities hinders health facilities
+from providing timely AYSRH services, which endangers youth by exposing
+them to STI infections, unsafe abortions, and early and unwanted
+pregnancies \citep{tiwari2024modelling}.
+
+A vital factor contributing to the problem of AYSRH commodity
+availability is the fragmentation within the health supply chain
+\citep{mathias2024factors}. Many health facilities continue to
+experience poor coordination between procurement units, central medical
+stores, local government authorities, and service delivery points
+\citep{hunter2023reaching, ooms2020access}. There is limited internal
+integration across facility departments (for instance, between pharmacy
+and outpatient services), and external integration with suppliers,
+donors, customers, and other facilities is often unreliable
+\citep{mathias2024factors}. This lack of efficient SCI leads to delays
+in stock replenishment, misalignment between demand and supply, and poor
+visibility of inventory data, all of which hinder timely and adequate
+service delivery.
+
+Empirically, the enablers for an effective SCI in improving the
+availability of AYSRH commodities in Tanzania remain underexplored.
+There is inadequate empirical evidence on the key determinants that lead
+to effective SCI practices in ensuring the availability of commodities
+within the health system, such as the institutional and organizational
+factors. Moreover, many studies have explored the factors affecting the
+availability of health commodities
+\citep{bylund2020negotiating, mesiaislehto2021disparities} and their
+effects on health service providers and the recipients
+\citep{mtaita2021accessibility}, leaving the perspectives of frontline
+health workers, who experience these gaps firsthand, rarely captured in
+policy and operational assessments.
+
+This gap highlighted the need to assess the determinants of SCI in AYSRH
+commodities availability, providing insights to enhance SCI
+implementation and effectiveness for better youth service provision.
+Therefore, this study first assessed the role of regulative frameworks,
+industrial practices, professional norms, and organizational resources
+in improving the effectiveness of SCI, and secondly, the role of SCI on
+the availability of AYSRH commodities in Tanzania, drawing on
+institutional and resource-based view theories. In this regard, this
+study posits SCI as the central operational mechanism through which
+these broader factors influence the availability of AYSRH commodities.
+
+The study clarifies the insufficient availability of AYSRH commodities,
+highlighting factors that can be leveraged to improve the status, both
+internally and externally. This study will help public healthcare
+centres, relevant supply chain actors, and the government to invest
+wisely and make necessary changes to improve the supply chain of AYSRH
+commodities to increase the availability of commodities.
+
+By linking SCI, the institutional theory, and the resource-based view
+theory, the study provides a holistic view of the problem of health
+commodities availability in developing countries by focusing on both
+enablers, the internal resources of the public healthcare centres, and
+the external forces from which they operate. This will inform healthcare
+sector stakeholders on the relevance of SCI in the sector, and how the
+operating environment and resources can affect the effectiveness of the
+supply chain in offering health services.
+
+The remainder of this article is structured as follows: In
+Section~\ref{sec-lit}, we provide a brief review of the related
+theories, the empirical literature and discuss its limitation to
+position our work; in Section~\ref{sec-design}, we present the study
+design describing the entire study, area, population, sampling, data
+collection, and analysis. In Section~\ref{sec-results}, we present the
+data demographics, validity and reliability tests, the model fitness,
+and the hypothesis results. In Section~\ref{sec-disc} we discuss the
+findings and make inferences, in Section~\ref{sec-concl} we summarize
+our findings, make recommendations, and present ideas for future
+research.
+
+\section{Literature review}\label{sec-lit}
+
+\subsection{Theoretical foundation}\label{sec-theoretical}
+
+\subsubsection{Institutional Theory}\label{institutional-theory}
+
+Institutional theory posits that organizations strive for legitimacy by
+aligning with institutional pressures, resulting in similarities in
+practices and structures across industries \citep{liu2016supply}. The
+development of the theory by \citet{saldanha2015implementing} explains
+how organizations adopt institutionalized practices and structures not
+necessarily for efficiency but to gain legitimacy. It further emphasizes
+that organizations do not operate independently; they are influenced by
+external institutional pressures: coercive, mimetic, and normative
+\citep{saldanha2015implementing}. Coercive pressures stem from legal and
+regulatory mandates, as well as political directives imposed by
+authorities \citep{saldanha2015implementing}. Mimetic pressures arise
+from industry-wide practices, shared beliefs, and societal expectations
+that drive organizations to emulate successful models
+\citep{liu2016supply}. Normative pressures, on the other hand, are
+shaped by professional standards, ethical norms, and established work
+roles within a given field \citep{liu2016supply}.
+
+Institutional theory has been widely applied in studies on SCI, supply
+chain technology adoption, and policy implementation, providing insights
+into why organizations adopt specific strategies in response to
+institutional pressures. For instance, \citep{liu2016supply} utilized
+institutional theory to examine the adoption, utilization, and
+performance of supply chain technologies. Their findings indicated that
+organizations prioritize legitimacy over efficiency when adopting these
+technologies. Similarly, \citep{saldanha2015implementing} investigated
+supply chain technology adoption in emerging markets through the lens of
+institutional theory. This study emphasized the significance of all
+three institutional pressures, highlighting that coercive pressures tend
+to reinforce traditional supply chain structures while mimetic and
+normative pressures drive the evolution toward modern supply chains.
+Furthermore, their findings suggested that organizational expectations
+regarding the adoption of supply chain technology had a greater
+influence than coercive pressures, underscoring the role of perceived
+legitimacy in shaping adoption decisions
+\citep{saldanha2015implementing}.
+
+Adopting institutional theory in this study provided a structured
+framework to examine how coercive, mimetic, and normative pressures
+shape the implementation of SCI on the availability of AYSRH commodities
+in Tanzania. Coercive pressures, such as government regulations,
+healthcare policies, and donor requirements, may compel organizations to
+adopt SCI practices to ensure compliance and secure funding. Mimetic
+pressures, including industry benchmarking and the adoption of best
+practices from successful healthcare supply chains, can drive
+organizations toward integration to enhance efficiency and service
+accessibility. Normative pressures stemming from professional standards,
+training programs, and ethical considerations further reinforce SCI by
+promoting practices that reduce stockouts and improve access to
+essential reproductive health products. By incorporating all three
+institutional pressures as determinants of SCI, this study explored how
+regulatory frameworks, industry practices, and professional norms
+collectively influence the integration of supply chains in AYSRH
+services provision, offering valuable policy and managerial insights for
+strengthening healthcare service delivery in Tanzania.
+
+\subsubsection{Resource-Based View
+Theory}\label{resource-based-view-theory}
+
+The resource-based view (RBV) theory provides a strategic management
+framework that explains how organizations achieve competitive advantages
+by utilizing their internal resources effectively
+\citep{barratt2007antecedents}. The theory identifies an organization's
+potential resources and capabilities that can improve performance and
+achieve competitive advantage \citep{barratt2007antecedents}. Unlike the
+institutional theory that focuses on external pressure, RBV theory
+emphasizes that an organization's success in adopting and implementing
+new strategies for performance improvement depends on its ability to
+develop, manage, and leverage unique resources and capabilities
+\citep{yuen2019critical}.
+
+RBV theory classifies resources into two: tangible resources, which
+include physical assets like infrastructures, technology, and financial
+capital \citep{barratt2007antecedents}, and intangible resources, which
+include abilities and capabilities such as management and innovative
+capabilities, goodwill, organizational culture, knowledge, expertise,
+and experience \citep{yuen2019critical}. RBV theory draws the importance
+of evaluating the organization's key resources by using the five key
+criteria, which are value in enhancing effectiveness, rareness,
+imperfect imitability, imperfect mobility to deter competition, and
+non-substitutability \citep{barratt2007antecedents}. Consequently, RBV
+theory underscores the need to develop, nurture, and protect such
+resources with the above criteria as they contribute to organizational
+performance \citep{yuen2019critical}.
+
+In SCM studies, RBV theory has proven instrumental in assessing the
+dynamics of SCI and supply chain visibility. Specifically, studies have
+leveraged RBV to identify factors influencing the adoption and
+implementation of these critical supply chain strategies
+\citep{barratt2007antecedents}. For instance, \citep{yuen2019critical}
+applied RBV to examine the critical success factors for SCI within the
+container shipping industry. The study revealed the pivotal role of
+relationship management, information management, organizational
+commitment, strategic alignment, and performance measurement in driving
+SCI implementation and performance. Similarly,
+\citet{barratt2007antecedents} utilized RBV to investigate the
+antecedents of SC visibility in retail supply chains. The study
+highlighted the interplay between technological and non-technological
+factors, such as trust and commitment.
+
+Extending the theory to AYSRH commodities availability, RBV suggests
+that organizations possessing distinctive and well-managed resources,
+including skilled personnel, efficient logistics, and advanced
+technology, are better equipped to achieve a robust supply chain
+integration \citep{munakampe2024exploring}. Such integration, in turn,
+is anticipated to enhance the availability of AYSRH commodities,
+ultimately contributing to improved healthcare outcomes
+\citep{mantel2021understanding}. Therefore, this study employed RBV
+theory to add one independent variable (organizational resources), which
+complements the three determinants of external pressures from an
+institutional theory perspective, to allow a holistic assessment of SCI
+determinants on the availability of AYSRH commodities. By employing RBV
+theory, the study had a full set of SCI determinants, that is, the
+regulative frameworks, industrial practices, and professional norms that
+assess the external pressures and resource availability, which assess
+the internal determinants of SCI.
+
+\subsection{Empirical literature review}\label{sec-empirical}
+
+Very few foreign studies have assessed the relationship between SCI and
+the availability of AYSRH commodities. Many assessed the availability
+and accessibility of AYSRH services independently, despite acknowledging
+and recommending SCI for improved service delivery. For instance,
+\citep{birhanu2022mediating} studied the mediating effect of information
+sharing on pharmaceutical supply chain integration in Ethiopia. This
+study revealed the influence of customer and internal integration on
+operational performance. The study also showed the full mediation effect
+of information sharing on the relationship between SCI and operational
+performance. The study included staff of the Ethiopian Pharmaceutical
+Supply Agency, and it necessitated the role of SCI in pharmaceutical
+supply.
+
+A similar study by \citep{donkor2024supply} assessed the relationship
+between SCI and SC sustainability in the United Kingdom (UK) and Ghana's
+pharmaceutical industries. This study identified how SCI can lead to
+sustainability from the perception of pharmaceutical employees. The
+study revealed the importance of internal, customer, and supplier
+integration in attaining SC sustainability, despite involving a
+qualitative approach.
+
+\citet{wanjohi2021awareness} conducted a study in Kenya, assessing the
+awareness, availability, accessibility, and presence of sexual and
+reproductive health services among adolescent girls at the Kenyatta
+National Hospital. The study identified STI testing and treatment, and
+general counseling services as the main services that adolescent girls
+utilize. However, they faced challenges as challenges as failure to know
+where to access the services, high treatment costs, and long distances
+to the service center, especially the public government facility.
+
+Another similar study to that of \citet{wanjohi2021awareness} assessed
+adolescents' reproductive health problems, service preferences, and
+accessibility in Ethiopia \citep{kimo2017adolescents}. This mixed study
+involved a sample of 252 adolescents who acknowledged the role of
+parents and mass media in providing reproductive health information. The
+study highlighted the problems of accessibility, including limited
+availability and long proximity to healthcare centers, as major
+obstacles to adolescents in utilizing SRH services. The study
+recommended the need for integrating different SC partners to address
+AYSRH accessibility.
+
+The literature has displayed the key milestones of AYSRH services in
+Tanzania. The evolution of SCI adoption in Tanzania is traced to the
+late 1990s \citep{mwandali2020availability}. Close to the 21st century,
+health monitoring reports highlighted the problem of AYSRH services in
+Tanzania, as less than 30\% of youth did not have access to AYSRH
+\citep{tiwari2024modelling}. The main narratives were the problem of the
+youth's unawareness of the importance and rationale of sexual and
+reproductive health, which limited their access
+\citep{mesiaislehto2021disparities}. As a result, many initiatives were
+taken to enlighten adolescents and the youth population in schools,
+universities, and streets to change their perception and increase their
+awareness \citep{marten2022sustainability}. Also, AYSRH advocacies were
+introduced to counter negative culture and stigma on the AYSRH service
+to enable young men and women to access these services
+\citep{kalaria2023intelligent}.
+
+In the 2000s, studies like
+\citet{mtaita2021accessibility};\citet{mwogosi2023digital} witnessed a
+slight improvement in AYSRH service provision while marking operational
+inefficiencies in offering the services as one of the main challenges
+hindering AYSRH service provision in the country. To react to this, the
+public health sector was reformed to improve healthcare services,
+including AYSRH services, by improving healthcare infrastructures to
+ensure that each ward has a reliable healthcare center
+\citep{bylund2020negotiating}. Also, by employing more healthcare
+providers to ensure an adequate number of healthcare providers across
+the country \citep{mwogosi2023digital}, increasing funding for
+medicines, pharmaceuticals, and encouraging private sector investment in
+pharmaceutical industries, including local and international investors,
+to ensure adequate medical supplies \citep{mesiaislehto2021disparities}.
+
+Unexpectedly, there was still a slight improvement in the availability
+of AYSRH services, which led to the suggestion of adopting SCI in 2008
+as a means of correcting supply chain inefficiencies that hinder AYSRH
+services' availability and accessibility
+\citep{mantel2021understanding}. Efforts to improve the availability of
+AYSRH commodities through SCI have been implemented through initiatives
+such as the Integrated Logistics System introduced by the Ministry of
+Health in 2009, and the electronic Logistics Management Information
+System (e-LMIS) and Enterprise Resource Planning (ERP) system introduced
+in 2014 \citep{vianney2024implementation}. These systems aim to
+integrate the supply chain for health commodities, including AYSRH
+products, to reduce inefficiencies, improve service delivery, and ensure
+the timely availability of essential healthcare services for youth
+\citep{mtaita2021accessibility}. Despite these efforts, challenges
+persist, with 43\% of young people in Tanzania still unable to access
+AYSRH services, and contraceptive access rates remaining particularly
+low \citep{hunter2023reaching}.
+
+Few studies in Tanzania have assessed the nexus between SCI and the
+availability of AYSRH commodities in full. Many studies on AYSRH
+services have focused on challenges facing youth in accessing the
+services, the socio-cultural perceptions of the services, and less on
+the availability of different AYSRH services in the country, and have
+ended by recommending the improvement of SCI to improve AYSRH services
+without establishing a relationship.
+
+For instance, the study of \citep{mathias2024factors} assessed the
+availability of essential health commodities in Tanzania, focusing on
+the tracer commodities. The study found low availability of tracer
+health commodities, especially in rural settings. The study listed
+delayed shipments, global shortages, and long lead times by MSD being
+the main causes of low availability of the health commodities. Other
+causes for low availability were poor quality of logistics data,
+inadequate use of data for decision-making, and poor inventory
+management. \citet{mathias2024factors} ended by recommending the need to
+put more effort into addressing the upstream and downstream challenges
+to ensure sustainable access and availability of essential health
+commodities.
+
+\citet{mesiaislehto2021disparities} assessed the disparities in
+accessing SRH services at the intersection of disability and female
+adolescents in Tanzania. Using a qualitative participatory approach to
+explore access to SRH services among adolescents with disabilities. The
+study revealed that SRH services in Tanzania do not adequately meet the
+needs of female adolescents with disabilities. The main reasons are the
+unavailability of SRH commodities when needed by female adolescents.
+
+\citet{mantel2021understanding} conducted a study on understanding the
+SRH needs of adolescents and youth in Tanzania. The study focused on
+female adolescents, involving a qualitative approach to retrieve the
+perception of the group. The study revealed gaps in accessing and
+utilizing quality AYSRH services, which are lack of special needs
+counseling, sexual awareness programs, lack of pregnancy prevention
+kits, and poor provision of sanitary pads. The study called for the need
+to develop and test interventions implemented, such as SCI, to improve
+access and availability of AYSRH commodities.
+
+\subsection{Research gaps}\label{sec-gaps}
+
+The reviewed global empirical literature is mostly from Africa and other
+developing nations, suggesting that developed countries may have made
+significant advancements in the provision of AYSRH services. A recurring
+theme in these studies is the importance of integrating SC members to
+ensure coordinated medical supply distribution, thereby reducing
+disparities in service provision for adolescents and youth. However, few
+studies have empirically established the relationship between SCI and
+AYSRH commodities' availability, leaving a research gap in understanding
+the direct impact of SCI on the availability of AYSRH commodities.
+
+In Tanzania, most studies have examined AYSRH commodities supply without
+linking it to SCI. While many recognize the need for SCI to enhance the
+availability of AYSRH commodities, they largely stop at recommending
+their adoption and implementation without providing empirical evidence
+to support the claim. As SCI continues to be emphasized in Tanzania's
+healthcare system, it is essential to establish an evidence-based link
+between SCI and AYSRH service accessibility. Addressing this gap will
+provide practitioners and policymakers with actionable insights on how
+to optimize SCI to improve the availability of AYSRH commodities.
+
+Additionally, many of the reviewed studies have assessed the
+availability of AYSRH commodities and service utilization primarily
+through the lens of accessibility and availability. They have documented
+various challenges affecting these factors, including systemic
+inefficiencies and supply chain disparities. Despite the adoption of
+SCI, health and demographic reports indicate that current AYSRH services
+in Tanzania still fail to meet the needs of adolescents and youth
+\citep{mtaita2021accessibility}. Stockouts, inconsistent service
+quality, and fragmented supply chain coordination continue to hinder
+service provision. Although previous studies recommend strengthening
+SCI, they do not explain why SCI implementation has not yielded the
+expected improvements in AYSRH service provision. This missing
+explanation underscored the need to understand why SCI has not
+effectively enhanced the availability of health commodities and services
+despite years of implementation.
+
+Table 1: Summary of variables and measuring constructs
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1991}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0616}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2749}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4550}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Variable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Code
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Construct
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Regulative Framework (RF) & RF1
+
+RF2
+
+RF3
+
+RF4
+
+RF5 & -Government regulation
+
+-Health policies compliance
+
+-Standardization guideline
+
+-Donor requirements
+
+-International guidelines &
+\citep{liu2016supply, saldanha2015implementing, mesiaislehto2021disparities} \\
+Industrial practice (IP) & IP1
+
+IP2
+
+IP3
+
+IP4
+
+IP5 & -Adoption of industrial best practices
+
+-Industrial benchmarking
+
+-Industrial standards compliance
+
+-Collaborative knowledge sharing
+
+-Innovative improvements &
+\citep{yuen2019critical, munakampe2024exploring, birhanu2022mediating} \\
+Professional norms (PN) & PN1
+
+PN2
+
+PN3
+
+PN4 & -Professional standards
+
+-Professional education
+
+-Adoption of best practices
+
+-Regulatory influence on professionals &
+\citep{tumusiime2025integrating, ooms2020access, khanuja2020supply} \\
+Organizational resources (OR) & OR1
+
+OR2
+
+OR3
+
+OR4 & -Financial resources
+
+-Human resources
+
+-Technological resources
+
+-Infrastructure resources &
+\citep{barratt2007antecedents, alzoubi2020empirical, mauro2024digital} \\
+Supply chain integration (SCI) & SCI1
+
+SCI2
+
+SCI3
+
+SCI4 & -Internal integration
+
+-Supplier integration
+
+-Customer integration
+
+-Technological integration &
+\citep{mwandali2020availability, hunter2023reaching, mwandali2020availability, dunor2017access} \\
+Availability of AYSRH commodities (AVC) & AVC1
+
+AVC2
+
+AVC3
+
+AVC4 & -Perceived stock availability
+
+-Consistency of supply
+
+-Variety of items
+
+-Stockout experience &
+\citep{mantel2021understanding, mesiaislehto2021disparities, mtaita2021accessibility} \\
+\end{longtable}
+
+\section{Design \& methods}\label{sec-design}
+
+\subsection{Research philosophy, design, and
+approach}\label{research-philosophy-design-and-approach}
+
+With the prominence of a direct observation of relationships between the
+determinants of SCI and the effect of SCI on the availability of AYSRH
+commodities, this study adopted a positivist philosophy portrayed by a
+quantitative approach. The study employed an explanatory cross-sectional
+design to clarify relationships among the study variables, as evidenced
+by empirical evidence and the institutional theory and resource-based
+view theory.
+
+\subsection{Population, sampling technique, and data collection
+methods}\label{population-sampling-technique-and-data-collection-methods}
+
+This study focused on the downstream level of AYSRH service delivery by
+examining public healthcare centers, gathering the experiences and
+perceptions of healthcare workers involved in youth sexual and
+reproductive health service delivery in the United Republic of Tanzania,
+selecting four regions with a high rate of unmet AYSRH services among
+youth aged 15-35 years as per the youth country definition
+\citep{mwamasangula2024service}. These areas project the failure of
+adolescents and youths to access SRH services, which is triggered by the
+low availability of AYSRH commodities \citep{mathias2024factors}.
+
+\subsection{Sampling technique and sample size
+determination}\label{sampling-technique-and-sample-size-determination}
+
+The unit of analysis was the public healthcare centers from the selected
+regions, involving pharmacists who serve adolescents and youth at
+healthcare centers, the medical officers in charge of the healthcare
+center, and the procurement and supplies officers who link the suppliers
+with the healthcare centers as the unit of inquiry. The study involved
+1036 registered public healthcare centers offering AYSRH services in the
+country, as listed in the Health Facility Register portal. Given this
+population and considering the limitations of time, financial resources,
+and data management, this study employed a multi-stage sampling approach
+to achieve a manageable and representative sample of 119 public
+healthcare centers. This multi-stage sampling procedure is detailed in
+Table 2.
+
+Table 2: Summary of the multi-stage sampling procedure
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Stage}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Considered reasons}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Primary sampling units}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Secondary sampling units}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Inclusion criteria}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Number of observations}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Starting point\textbf{/}Study's Population & None & 26 Regions & 1036
+healthcare centers & Pharmacists, Medical Officers in Charge, and
+Procurement and Supplies Officers from healthcare centers in Tanzania
+Mainland. & 3108 \\
+1\textsuperscript{st} Stage & Based on the AYSRH unmet needs & 7 regions
+& 284 healthcare centers & Pharmacists, Medical Officers in Charge, and
+Procurement and Supplies Officers from healthcare centers from the
+selected regions. & 852 \\
+2\textsuperscript{nd} Stage & Time and Financial resources & 4 regions &
+151 healthcare centers & Pharmacists, Medical Officers in Charge, and
+Procurement and Supplies Officers from healthcare centers from the
+regions with unmet AYSRH needs above 29\%. & 453 \\
+3\textsuperscript{rd} Stage & Inclusion \& exclusion criteria & 4
+regions & 119 healthcare centers & Pharmacists, Medical Officers in
+Charge, and Procurement and Supplies Officers from healthcare centers
+that provide AYSRH services from the selected regions. & 357 \\
+\end{longtable}
+
+The study employed primary data that reliably reflects the current
+phenomena and enables real-time analysis, which supports practical
+decision-making. The data collection exploited a structured
+questionnaire and assessed the variables outlined using a five-point
+Likert scale response format: 1 = strongly disagree, 2 = disagree, 3 =
+neither agree nor disagree, 4 = agree, and 5 = strongly agree. This
+study employed a Partial Least Squares Structural Equation Modeling
+(PLS-SEM) for data analysis, utilizing R programming on the Positron
+software.
+
+Given the study's objective to predict relationships and maximize the
+explained variance of dependent constructs, PLS-SEM was deemed
+appropriate. The study obtained an ethical clearance permit from the
+National Institute of Medical Research (NIMR) and the research permit
+from Mzumbe University. During data collection, the respondents'
+consent, voluntary participation, and anonymity were ensured.
+
+\subsection{Conceptual framework}\label{conceptual-framework}
+
+Based on the reviewed theories and empirical studies, this study
+developed a conceptual framework, shown in Figure~\ref{fig-conceptual},
+that illustrates the relationships between the determinants of SCI and
+the availability of AYSRH commodities. The framework posits that the
+three institutional pressures: the regulative frameworks, industrial
+practices, and professional norms, along with organizational resources,
+influence the effectiveness of SCI. In turn, effective SCI is
+hypothesized to positively impact the availability of AYSRH commodities.
+This framework provides a structured approach to investigate how both
+external and internal factors contribute to SCI and its subsequent
+effect on healthcare service delivery.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=2.85in,height=\textheight,keepaspectratio]{../img/conceptual_framework.png}
+
+}
+
+\caption{\label{fig-conceptual}Conceptual framework illustrating the
+relationships between the determinants of SCI and the availability of
+AYSRH commodities.}
+
+\end{figure}%
+
+\section{Results}\label{sec-results}
+
+By using R packages such R packages such lavaan, tidyverse, semPlot,
+dplyr, and kableExtra, the following results were obtained. 329
+questionnaires were duly completed, yielding a 92.16\% response rate.
+Among these, 144 were female, and 185 were male respondents, accounting
+for 110 medical officers, 165 pharmacists, and 54 procurement and
+supplies officials.
+
+\subsection{Measurement model
+assessment}\label{measurement-model-assessment}
+
+Since the study involved a structural equation model, an assessment of
+the model was done before interpreting the relationships between
+variables. This involved the model's fitness, validity, and reliability
+as shown below.
+
+\subsubsection{Model fit}\label{model-fit}
+
+The scores of RMSEA of 0.0745, CFI of 0.8861, and SRMR of 0.0793
+indicate a good fit to the data with a high variance. The RMSEA and SRMR
+are within a good fit rate, while the CFI is within the borderline
+acceptance rate. This reflects a good fir model and the independent
+variables reflect the availability of health commodities as a dependent
+variable.
+
+\subsubsection{Reliability and validity}\label{reliability-and-validity}
+
+The study involved the composite validity test of Omega, the Cronbach's
+alpha, and convergent validity using average variance extracted (AVE).
+The scores below show the reliability and validity scores of all six
+variables studied. All AVE scores were above the threshold of 0.5,
+except for SCI indicating that the variables have convergent validity.
+The composite reliability (Omega) and Cronbach's alpha were all above
+the threshold of 0.7, indicating that the variables are reliable.
+
+\begin{longtable}[t]{>{}lrrrrr}
+\caption{\label{tab:unnamed-chunk-1}Summary of reliability and validity tests}\\
+\toprule
+construct & k & AVE & CR & Cronbach\_alpha & Omega\\
+\midrule
+\textbf{rf} & 5 & 0.580 & 0.873 & 0.870 & 0.873\\
+\textbf{ip} & 5 & 0.571 & 0.868 & 0.865 & 0.867\\
+\textbf{pn} & 4 & 0.505 & 0.798 & 0.786 & 0.798\\
+\textbf{or} & 4 & 0.577 & 0.845 & 0.844 & 0.846\\
+\textbf{sci} & 4 & 0.435 & 0.754 & 0.748 & 0.753\\
+\addlinespace
+\textbf{avc} & 4 & 0.561 & 0.836 & 0.835 & 0.837\\
+\bottomrule
+\end{longtable}
+
+\subsubsection{Discriminant Validity (Fornell-Larcker
+criterion)}\label{discriminant-validity-fornell-larcker-criterion}
+
+Another test performed was the discriminant validity to ensure that
+concepts are statistically distinct. The Fornell-Larcker discriminant
+validity ratios were analyzed. All values were above than all its
+correlation scores with other constructs, indicating that the variables
+are sufficiently distinct from one another, except for the regulative
+framework and organizational resource, which are naturally correlated
+and did not establish discriminant validity.
+
+\subsection{Structural equation model}\label{structural-equation-model}
+
+The study measured the relationship between the variables through both,
+the direct and indirect (mediation and total) paths as seen in Table 4.
+
+\subsubsection{Direct effect (independent variables on
+SCI)}\label{direct-effect-independent-variables-on-sci}
+
+Table 4 shows the direct effect of the four determinants of SCI on the
+effectiveness of the SCI in the healthcare sector. Among all, it is the
+organizational resources and professional norms that are significantly
+influencing the effectiveness of SCI, however the variable professional
+norms is negatively influencing SCI (-0.5479), unlike the organizational
+resources, which is positively influencing SCI by 0.8697. Regulative
+frameworks and industrial practices were insignificant.
+
+\subsubsection{Direct effect of SCI on the availability of AYSRH
+commodities}\label{direct-effect-of-sci-on-the-availability-of-aysrh-commodities}
+
+Table 4 also shows the direct effect of SCI on the dependent variable
+(AYSRH commodities availability). The effect is significant and strong
+as the variable scores a coefficient of 0.9855 and a p-value of 0.01.
+Meaning that an improvement in SCI will lead to a significant
+improvement in the availability of AYSRH commodities in the healthcare
+facilities.
+
+\subsubsection{Direct effect (independent variables on AYSRH commodities
+availability)}\label{direct-effect-independent-variables-on-aysrh-commodities-availability}
+
+The direct effect of each independent variable towards the availability
+of AYSRH commodities was measured. All four variables were found to be
+non significant in influencing the availability of AYSRH commodities by
+scoring a p-value higher than 0.05, indicating that these variables do
+not have a direct effect on the availability of AYSRH commodities in the
+healthcare facilities.
+
+\subsubsection{Indirect effect (mediation effect of
+SCI)}\label{indirect-effect-mediation-effect-of-sci}
+
+The study also measured the indirect effect of all independent variables
+on the dependent variable, operating through the mediation of SCI.
+Findings show that, it is the professional norms and organizational
+resources that have a significant effect on the availability of AYSRH
+commodities through the mediation of SCI. However, that effect is
+negative for professional norms (-0.5400) and positive for
+organizational resources, as shown by a beta coefficient of (0.8571).
+The regulative framework and industrial practice were found to be
+insignificant in influencing the availability of AYSRH commodities
+through the mediation of SCI.
+
+\subsubsection{Indirect effect (total effect of all
+paths)}\label{indirect-effect-total-effect-of-all-paths}
+
+To finalize the analysis, the total effect of all the variable paths
+towards the dependent variable was measured. The results show that the
+total effect of regulative framework and professional norms were
+significant. The total effect of regulative framework was positive
+(0.3191) while for professional norms was negative (-0.4448), leaving
+aside that of industrial practice and organizational resources, which
+were insignificant.
+
+\begin{longtable}[t]{>{}lllrrrrl}
+
+\caption{\label{tbl-structural-model-results}Summary of the structural
+model results}
+
+\tabularnewline
+
+\\
+\toprule
+Type & DV & IV & Beta & p\_value & ci.lower & ci.upper & Significance\\
+\midrule
+\textbf{Direct Path} & sci & rf & 0.0900 & 0.5742 & -0.2018 & 0.2947 & ns\\
+\textbf{Direct Path} & sci & ip & 0.1665 & 0.1213 & -0.0115 & 0.3505 & ns\\
+\textbf{Direct Path} & sci & pn & -0.5479 & 0.0000 & -0.9958 & -0.4155 & ***\\
+\textbf{Direct Path} & sci & or & 0.8697 & 0.0001 & 0.3965 & 1.1164 & ***\\
+\textbf{Direct Path} & avc & sci & 0.9855 & 0.0021 & 0.6559 & 2.0784 & **\\
+\addlinespace
+\textbf{Direct Path} & avc & rf & 0.2304 & 0.1714 & -0.0686 & 0.5447 & ns\\
+\textbf{Direct Path} & avc & ip & -0.0951 & 0.4777 & -0.4093 & 0.1435 & ns\\
+\textbf{Direct Path} & avc & pn & 0.0952 & 0.6623 & -0.3002 & 0.9310 & ns\\
+\textbf{Direct Path} & avc & or & -0.5291 & 0.1717 & -1.6163 & -0.0937 & ns\\
+\textbf{Indirect/Total} & ind\_rf & a1*b1 & 0.0887 & 0.6202 & -0.2952 & 0.4192 & ns\\
+\addlinespace
+\textbf{Indirect/Total} & ind\_ip & a2*b1 & 0.1640 & 0.2061 & -0.0144 & 0.4919 & ns\\
+\textbf{Indirect/Total} & ind\_pn & a3*b1 & -0.5400 & 0.0197 & -1.6595 & -0.3564 & *\\
+\textbf{Indirect/Total} & ind\_or & a4*b1 & 0.8571 & 0.0305 & 0.4412 & 2.0973 & *\\
+\textbf{Indirect/Total} & total\_rf & c1+(a1*b1) & 0.3191 & 0.0296 & 0.0363 & 0.5694 & *\\
+\textbf{Indirect/Total} & total\_ip & c2+(a2*b1) & 0.0689 & 0.5294 & -0.1334 & 0.3283 & ns\\
+\addlinespace
+\textbf{Indirect/Total} & total\_pn & c3+(a3*b1) & -0.4448 & 0.0003 & -1.0548 & -0.3347 & ***\\
+\textbf{Indirect/Total} & total\_or & c4+(a4*b1) & 0.3279 & 0.0710 & 0.0132 & 0.7488 & ns\\
+\bottomrule
+
+\end{longtable}
+
+\section{Discussion of the results}\label{sec-disc}
+
+\subsection{Direct effect of the independent variables on
+SCI}\label{direct-effect-of-the-independent-variables-on-sci}
+
+\citet{article}\{yuen2019critical, \citet{article}\{yuen2019critical,
+The results showed that it is only organizational resources that have a
+significant positive influence on SCI, meaning any improvement in the
+public healthcare resources can improve the effectiveness of the SCI in
+the healthcare sector. These findings align with many other empirical
+studies, such as \citep{alzoubi2020empirical, yuen2019critical}, which
+highlighted the impact of organizational resources on improving supply
+chain integration. Also, the study revealed a significant negative
+influence of professional norms on the effectiveness of the SCI, while
+the regulative framework and industrial practices were insignificant.
+This means the practiced professional norms hinder the integration of SC
+actors, as each professional is restrained from integrating opposing the
+study by \citep{junaid2023nexus}.
+
+\subsection{Direct effect of SCI on the availability of AYSRH
+commodities}\label{direct-effect-of-sci-on-the-availability-of-aysrh-commodities-1}
+
+From the results in Table 5, SCI significantly influences AYSRH
+commodities availability by 0.99. This means that any effort to improve
+the effectiveness of the SCI in the health sector may improve the
+availability of healthcare commodities by almost 99\%. This means the
+Tanzanian healthcare sector can leverage SCI by improving its
+effectiveness and putting emphasis on all health supply chain members to
+improve the availability of AYSRH commodities. The findings are like
+many reviewed empirical studies, including that of
+\citet{donkor2024supply} and \citet{mesiaislehto2021disparities},
+meaning that an effective SCI is the backbone of improving healthcare
+commodities availability in developing countries.
+
+\subsection{Direct effect of independent variables on AYSRH commodities
+availability}\label{direct-effect-of-independent-variables-on-aysrh-commodities-availability}
+
+The results showed an insignificant effect of all four independent
+variables on improving the availability of AYSRH commodities, different
+from \citet{tumusiime2025integrating} and \citet{khanuja2020supply} who
+found a significant influence of organizational resources for enhancing
+the availability of medical products. This means, in the studied area,
+there is a high interdependence of supply chain members and a lack of
+large healthcare manufacturers who own their own supply chain; hence,
+SCI is essential. A direct effect on the availability of healthcare
+commodities is expected in settings with large enterprises that have
+robust supply chain systems, as stipulated by \citet{liu2016supply}.
+
+\subsection{Indirect effect (mediation
+analysis)}\label{indirect-effect-mediation-analysis}
+
+The findings of the study revealed the negative mediation effect of SCI
+on the relationship between professional norms and the availability of
+AYSRH commodities. This depicts that the implementation of the present
+professional norms on SCI does not improve the availability of AYSRH
+commodities rather worsens it. The findings are in line with those of
+\citet{birhanu2022mediating} who revealed the same and insisted on
+information sharing rather than professional conducts that hinders the
+integration of supply chain members. Also, the study revealed a
+significant positive mediation effect of SCI on the relationship between
+organizational resources and the availability of AYSRH commodities. This
+means that an improvement in organizational resources can improve the
+effectiveness of SCI, which in turn improves the availability of AYSRH
+commodities. The findings align with those of
+\citet{kalaria2023intelligent} and \citet{ndayishimiye2020availability}
+who insisted that improving healthcare resources and capabilities is key
+to improving the availability of health commodities through SCI.
+
+\subsection{Total effect}\label{total-effect}
+
+The findings revealed a significant positive total effect of regulative
+framework on the dependent variable, meaning that when his factor and
+SCI improve, the availability of AYSRH commodities is expected to
+improve by almost 0.3. As stipulated by
+\citep{kalaria2023intelligent, ndayishimiye2020availability} an
+improvement of new regulatory frameworks that emphasize SCI and improve
+the resources and capabilities of public health centres is the key to
+improving the availability of health commodities in developing
+countries. Also, the study revealed a significant negative total effect
+of professional norms on the availability of AYSRH commodities. This
+means that the current professional norms hinder the effectiveness of
+SCI, which in turn affects the availability of AYSRH commodities. The
+findings align with those of \citet{junaid2023nexus} who insisted on
+updating the current professional norms to allow SCI in the health
+sector.
+
+\pandocbounded{\includegraphics[keepaspectratio]{main_files/figure-pdf/unnamed-chunk-2-1.pdf}}
+
+\section{Conclusion and recommendations}\label{sec-concl}
+
+The study has identified factors that can be emphasized to improve the
+integration of healthcare commodities supply chain actors; the results
+highlighted organizational resources as the most influential factor,
+followed by regulatory frameworks. This means public health centres need
+to improve their ability and capabilities first to be able to improve
+the effectiveness of the integration they form with other supply chain
+members. Also, the significant negative influence of professional norms
+has highlighted how the current professional conduct is pulling down the
+effectiveness of the SCI. The study has also shown how the industrial
+practices within the health and business sectors are not helping supply
+chain members to integrate.
+
+The study has been able to show the relevance of SCI in improving the
+availability of AYSRH commodities in Tanzania. By the results that show
+a high positive significance of SCI on the availability of AYSRH
+commodities, and a positive total effect of regulative frameworks, it is
+clear that with all the efforts that all the relevant stakeholders are
+putting into the motive to improve youths' wellbeing, it is SCI that can
+influence the needed changes effectively. Basing on the findings, all
+independent variables cannot improve the status of AYSRH commodities
+availability within the public health centres without an effective SCI
+in place.
+
+The AYSRH services can be improved in Tanzania and other developing
+countries, but this is through the realization of SCI as the backbone of
+the logistics and supply chain effectiveness. With high demands for
+AYSRH commodities, especially in remote areas, investment in
+strengthening the supply chains is inevitable, and public healthcare
+centres should improve their resources, such as financial, human,
+technological, and innovative capabilities, to improve SCI and
+consequently improve the availability of AYSRH commodities.
+
+\subsection{Practical implications}\label{practical-implications}
+
+The study has bolded that, to improve the availability of AYSRH
+commodities, we need an effective SCI to help members improve
+performance and deliver value in return. Since organizational resources
+have a significant influence on SCI, immediate actions are needed to
+improve the capacities and capabilities of public health centres in
+terms of human, financial, technological resources, infrastructure, and
+innovative capability to ensure they integrate well with other members.
+
+The focus on regulative frameworks governing the healthcare sector
+should be minimal, as they do not affect the SCI effectiveness or the
+availability of AYSRH commodities directly. But, since the total effect
+of it was significant, it means any changes to the regulatory frameworks
+on insisting on integration may improve the availability of AYSRH
+commodities. These amendments to encourage SCI may be introduced on the
+standard operating procedures and laws governing the health products
+supply chain.
+
+The current professional norms in the health supply chain may be
+strictly safeguarding the dominance of each professional; in return,
+they hinder the effectiveness of SCI in the sector. All relevant
+professionals, through their bodies, should address this, as the current
+practiced norms do not help members' integration or improve the
+availability of AYSRH commodities.
+
+Despite the presence of different industrial practices, their influence
+on SCI and the availability of AYSRH services are still insignificant.
+The health supply chain practitioners need to adopt new practices that
+will smooth the integration between members as a measure to improve the
+availability of commodities.
+
+\subsection{Theoretical implications}\label{theoretical-implications}
+
+The study involved two theories and examined which one is more relevant
+in SCI integration and the improvement of AYSRH commodities
+availability. The findings revealed, the resource-based view theory is
+more relevant in the context of Tanzania than the institutional theory.
+This is since the implementation of SCI requires a significant
+investment in resources and capability within the firm and within the
+sector to allow all members to participate effectively in a mutual focus
+of ensuring the health commodities are always available in the public
+health centres \citep{yuen2019critical}.
+
+\subsection{Policy implication}\label{policy-implication}
+
+Policy reforms are required for Tanzania and other similar settings
+among developing economies. Many of these countries invest much in
+refining regulatory frameworks, leaving the operational part of
+improving the integration of supply members unattended
+\citep{mathias2024factors}. Even on the established regulative
+frameworks, a twist is also required to shift the focus from
+strengthening the healthcare facilities, into integrating these
+facilities with the business sector, and form stronger integration with
+distributors and wholesalers to improve the supply chain at large. Also,
+there is a need for deliberate efforts to capacitate the health
+facilities in terms of resources and capabilities for them to manage
+their integration and excel in ensuring the availability of health
+commodities is intact.
+
+\subsection{Recommendations}\label{recommendations}
+
+The study conclusively demonstrates that organizational resources are
+the primary driver of supply chain integration. This suggests that
+tangible assets (funding, technology, staff) are far more critical for
+integration than rules or practices in the Tanzanian AYSRH context. The
+central government and other government agencies that administer public
+health centres should aim at improving the resource capacity of the
+centres to allow them to fully integrate as a means of improving the
+availability of health commodities.
+
+A notable finding from the study is the negative relationship between
+professional norms and SCI. This implies that current professional
+cultures in Tanzania may be operating in ``silos.'' Strong adherence to
+such traditional professional boundaries might be hindering the
+cross-functional collaboration required for effective supply chain
+integration in the health sector. Professional bodies of all relevant
+professionals involved in moving the health commodities need to address
+this by enforcing necessary changes that will update their practices to
+allow integration with others and preserve a cross-functional
+interdependence for mutual performance.
+
+Since the results showed a significant total effect of the regulative
+framework, the emphasis of laws, rules, and standard operating
+procedures for the public health sector should be centered on allowing
+supply chain integration rather than improving public health centres
+alone in a supply chain of many actors. This will allow a common goal
+supply chain that utilizes the capabilities and maximizes the
+performance of all members along the health supply chain, and
+subsequently mprove the AYSRH services to the youth as end customers in
+this regard.
+
+The results show the relationship between SCI and the availability of
+AYSRH commodities is exceptionally strong. This confirms the core
+premise of the study: achieving high availability of health commodities
+is heavily dependent on how well the supply chain is integrated. The
+government should create a good environment for the public health
+centers in terms of resources and regulatory frameworks that will enable
+them to integrate with other actors to improve the availability of
+health commodities.
+
+\subsection{Originality of the study}\label{originality-of-the-study}
+
+Despite some studies on the health sector supply chain
+\citep{tumusiime2025integrating, mathias2024factors}, this study has
+linked health commodities availability with supply chain initiatives
+like SCI that can solve and improve the availability of AYSRH
+commodities. The study has linked the logistical sector with health
+facilities practices and revealed factors that can be used to improve
+the status of public healthcare centres, other supply chain members, and
+to improve the supply of AYSRH commodities to improve the well-being of
+youth. This study serves as a basis for the health supply chain studies
+that focus to study on relationships, linking different supply chain
+practices with the real-time problems in the sector. The study has
+examined both internal and external factors that can influence SCI
+through the lens of the institutional and resource-based view theory.
+
+\subsection{Limitations of the study}\label{limitations-of-the-study}
+
+The study involved only public healthcare centres, sampling four regions
+of Tanzania where there is a high rate of unmet AYSRH needs, leaving
+other types of healthcare facilities out of the coverage. Also, the
+study relied heavily on the AYSRH commodities such as male and female
+condoms, contraceptives, and STI testing kits, leaving several
+healthcare commodities. Methodologically, the study adopted a
+quantitative approach, leaving aside in-depth qualitative techniques to
+hear the narratives of the frontline health workers and youth on
+measures to improve the availability of AYSRH commodities and services
+at large.
+
+\subsection{Area for future studies}\label{area-for-future-studies}
+
+It would be captivating for future studies to look at other health
+commodities and services, other than the AYSRH. Since the study
+positioned public healthcare centres as the focal firm of the AYSRH
+commodities, further studies can focus on other supply chain members,
+especially on the upstream, to ascertain and verify the position of SCI.
+With a different methodology, further studies can utilize other units of
+inquiry to involve managerial-level personnel to understand the
+practicability of SCI within the health facilities and how it can be
+improved.
+
+\section*{Reproducibility}\label{reproducibility}
+\addcontentsline{toc}{section}{Reproducibility}
+
+All materials to reproduce this paper are available at
+(https://github.com/alfred-ain/paper\_1\_.git). The repository contains
+the raw data, all R scripts used in the analysis, the results used in
+the paper, as well as the Quarto files for producing this paper. Full
+instructions are provided in the repository.
+
+
+\renewcommand\refname{References}
+\bibliography{bibliography.bib}
+
+
+
+\end{document}
